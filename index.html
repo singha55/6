@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>For My Propose Day, Ahlea</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Dancing Script', cursive;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .bg-photo {
+      position: fixed;
+      inset: 0;
+      background: url("26934.jpg") center / cover no-repeat;
+      filter: blur(6px) brightness(0.75);
+      transform: scale(1.05);
+      z-index: 0;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 235, 240, 0.55);
+      z-index: 1;
+    }
+
+    .content {
+      position: relative;
+      z-index: 5;
+      padding-top: 60px;
+    }
+
+    h1 {
+      color: #e91e63;
+      font-size: 38px;
+      line-height: 1.3;
+      padding: 0 15px;
+    }
+
+    p {
+      font-size: 22px;
+      color: #555;
+    }
+
+    .her-photo {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #e91e63;
+      box-shadow: 0 0 20px rgba(233, 30, 99, 0.4);
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      margin: 15px;
+      padding: 14px 32px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      font-size: 22px;
+      color: white;
+      background: #e91e63;
+    }
+
+    .no { background: #9e9e9e; }
+
+    /* Ring-style YES button */
+    .ring-btn {
+      background: radial-gradient(circle at top left, #fff6cc, #f5c16c);
+      color: #7a4a00;
+      border: 3px solid #ffd700;
+      box-shadow: 0 0 18px rgba(255, 215, 0, 0.8);
+      font-weight: 700;
+      position: relative;
+    }
+
+    .ring-btn::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 40px;
+      border: 2px dashed rgba(255, 215, 0, 0.7);
+      animation: ringGlow 2.5s linear infinite;
+    }
+
+    @keyframes ringGlow {
+      0% { transform: rotate(0deg); opacity: 0.6; }
+      50% { opacity: 1; }
+      100% { transform: rotate(360deg); opacity: 0.6; }
+    }
+
+    #answer {
+      margin-top: 35px;
+      font-size: 26px;
+      color: #e91e63;
+      font-weight: 600;
+    }
+
+    .heart, .rose, .petal, .kiss, .rose-land {
+      position: fixed;
+      pointer-events: none;
+    }
+
+    .heart {
+      bottom: -20px;
+      animation: floatUp 7s linear forwards;
+      z-index: 2;
+    }
+
+    @keyframes floatUp {
+      100% { transform: translateY(-110vh) scale(1.6); opacity: 0; }
+    }
+
+    .rose {
+      bottom: -30px;
+      animation: roseFloat 10s linear forwards;
+      z-index: 2;
+    }
+
+    @keyframes roseFloat {
+      100% { transform: translateY(-120vh) scale(1.4); opacity: 0; }
+    }
+
+    .petal {
+      top: -20px;
+      animation: petalFall linear forwards;
+      z-index: 2;
+    }
+
+    @keyframes petalFall {
+      100% { transform: translateY(110vh) rotate(120deg); opacity: 0; }
+    }
+
+    .kiss {
+      font-size: 24px;
+      animation: kissFloat 4.5s ease-out forwards;
+      z-index: 6;
+    }
+
+    @keyframes kissFloat {
+      100% { transform: translateY(-120px); opacity: 0; }
+    }
+
+    .rose-land {
+      font-size: 26px;
+      animation: roseLand 3.5s ease-out forwards;
+      z-index: 6;
+    }
+
+    @keyframes roseLand {
+      100% { transform: translateY(60px); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="bg-photo"></div>
+  <div class="overlay"></div>
+
+  <div class="content">
+    <img src="26934.jpg" class="her-photo" id="photo">
+
+    <h1>
+      Ahlea, on this Propose Day, can I be the one who holds your hand,
+      protects your heart, and chooses you every single day of my life? 💍
+    </h1>
+
+    <p>From the man who wants a forever with you — Sun ❤️</p>
+
+    <button class="btn ring-btn" onclick="saidYes()">💍 Yes</button>
+    <button class="btn no" id="noBtn" onmouseover="runAway(this)">No</button>
+
+    <p id="answer"></p>
+  </div>
+
+  <audio id="loveMusic" src="love.mp3" loop></audio>
+
+  <script>
+    const photo = document.getElementById("photo");
+    const answer = document.getElementById("answer");
+    const music = document.getElementById("loveMusic");
+
+    startHearts(900);
+    startPetals(900);
+    startRoses(1600);
+
+    function saidYes() {
+      answer.textContent =
+        "Yes means everything to me. I promise to love you, respect you, and stand by you always. 💖";
+      music.play();
+      startHearts(250);
+      startRoses(600);
+      gentleKisses();
+      rosesNearPhoto();
+      ringSparkles();
+    }
+
+    function runAway(btn) {
+      btn.style.position = "absolute";
+      btn.style.left = Math.random() * (window.innerWidth - 140) + "px";
+      btn.style.top = Math.random() * (window.innerHeight - 100) + "px";
+    }
+
+    function startHearts(speed) {
+      setInterval(() => {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.textContent = "❤️";
+        h.style.left = Math.random() * innerWidth + "px";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 7000);
+      }, speed);
+    }
+
+    function startRoses(speed) {
+      setInterval(() => {
+        const r = document.createElement("div");
+        r.className = "rose";
+        r.textContent = "🌹";
+        r.style.left = Math.random() * innerWidth + "px";
+        document.body.appendChild(r);
+        setTimeout(() => r.remove(), 10000);
+      }, speed);
+    }
+
+    function startPetals(speed) {
+      setInterval(() => {
+        const p = document.createElement("div");
+        p.className = "petal";
+        p.textContent = "🌸";
+        p.style.left = Math.random() * innerWidth + "px";
+        p.style.animationDuration = (8 + Math.random()*6) + "s";
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 15000);
+      }, speed);
+    }
+
+    function gentleKisses() {
+      const r = photo.getBoundingClientRect();
+      for (let i = 0; i < 8; i++) {
+        setTimeout(() => {
+          const k = document.createElement("div");
+          k.className = "kiss";
+          k.textContent = "💋";
+          k.style.left = r.left + r.width/2 + (Math.random()-0.5)*120 + "px";
+          k.style.top  = r.top  + r.height/2 + (Math.random()-0.5)*80 + "px";
+          document.body.appendChild(k);
+          setTimeout(() => k.remove(), 4500);
+        }, i * 300);
+      }
+    }
+
+    function rosesNearPhoto() {
+      const r = photo.getBoundingClientRect();
+      for (let i = 0; i < 8; i++) {
+        setTimeout(() => {
+          const rose = document.createElement("div");
+          rose.className = "rose-land";
+          rose.textContent = "🌹";
+          rose.style.left = r.left + r.width/2 + (Math.random()-0.5)*160 + "px";
+          rose.style.top  = r.top  + r.height/2 + (Math.random()-0.5)*80 + "px";
+          document.body.appendChild(rose);
+          setTimeout(() => rose.remove(), 4000);
+        }, i * 250);
+      }
+    }
+
+    function ringSparkles() {
+      for (let i = 0; i < 12; i++) {
+        setTimeout(() => {
+          const s = document.createElement("div");
+          s.textContent = "✨";
+          s.style.position = "fixed";
+          s.style.left = Math.random() * innerWidth + "px";
+          s.style.top = Math.random() * innerHeight + "px";
+          s.style.fontSize = "20px";
+          document.body.appendChild(s);
+          setTimeout(() => s.remove(), 1500);
+        }, i * 120);
+      }
+    }
+  </script>
+
+</body>
+</html>
